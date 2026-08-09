@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Explorador interactivo con información geográfica de países del mundo."
+  >
+
+  <title>Atlas | Explorador de Países del Mundo</title>
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+
+  <link
+    rel="stylesheet"
+    href="css/estilos.css"
+  >
+</head>
+
+
+<body>
+
+  <!-- =====================================================
+       CABECERA FIJA
+  ====================================================== -->
+
+  <header class="cabecera-fija">
+
+    <nav class="barra-navegacion">
+
+      <div class="container navegacion-contenido">
+
+        <a
+          href="#inicio"
+          class="marca"
+          aria-label="Ir al inicio"
+        >
+
+          <span class="marca-icono">
+            <i class="fa-solid fa-earth-americas"></i>
+          </span>
+
+          <span class="marca-texto">
+
+            <strong>
+              ATLAS
+            </strong>
+
+            <small>
+              Explorador de Países
+            </small>
+
+          </span>
+
+        </a>
+
+
+        <button
+          type="button"
+          id="boton-menu"
+          class="boton-menu"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+        >
+
+          <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+        <div
+          id="menu-principal"
+          class="menu-principal"
+        >
+
+          <a href="#inicio">
+            Inicio
+          </a>
+
+          <a href="#explorar">
+            Explorar
+          </a>
+
+          <a href="#resultados-seccion">
+            País
+          </a>
+
+          <a href="#acerca">
+            Acerca
+          </a>
+
+        </div>
+
+
+        <button
+          type="button"
+          id="ir-buscador"
+          class="boton-nav-buscar"
+        >
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <span>
+            Buscar país
+          </span>
+
+        </button>
+
+      </div>
+
+    </nav>
+
+
+    <!-- CINTA DE PAÍSES -->
+
+    <div class="barra-paises">
+
+      <div class="titulo-barra-paises">
+
+        <i class="fa-solid fa-globe"></i>
+
+        <span>
+          Países del mundo
+        </span>
+
+      </div>
+
+
+      <div
+        id="cinta-paises"
+        class="cinta-paises"
+        aria-label="Lista de países"
+      >
+
+        <div
+          id="cinta-track"
+          class="cinta-track"
+        >
+
+          <span class="cinta-cargando">
+
+            <i class="fa-solid fa-spinner fa-spin"></i>
+
+            Cargando países...
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+
+  <main>
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section
+      id="inicio"
+      class="hero"
+    >
+
+      <div class="container">
+
+        <div class="row align-items-center gy-5">
+
+
+          <div class="col-12 col-lg-7">
+
+            <div class="hero-contenido">
+
+              <p class="hero-etiqueta">
+
+                <i class="fa-solid fa-compass"></i>
+
+                Descubre el mundo
+
+              </p>
+
+
+              <h1>
+
+                Explora.
+
+                <span>
+                  Descubre.
+                </span>
+
+                Conoce.
+
+              </h1>
+
+
+              <p class="hero-descripcion">
+
+                Encuentra información geográfica de países de todo el
+                mundo y descubre su capital, población, idiomas,
+                moneda, territorio y ubicación.
+
+              </p>
+
+
+              <!-- BUSCADOR -->
+
+              <form
+                id="formulario-busqueda"
+                class="buscador-principal"
+                novalidate
+              >
+
+                <div class="buscador-campo">
+
+                  <i
+                    class="fa-solid fa-earth-americas"
+                    aria-hidden="true"
+                  ></i>
+
+                  <input
+                    type="search"
+                    id="buscar"
+                    class="form-control"
+                    placeholder="Escribe un país, por ejemplo: Ecuador"
+                    autocomplete="off"
+                    aria-label="Nombre del país"
+                  >
+
+                </div>
+
+
+                <button
+                  type="submit"
+                  id="boton-buscar"
+                  class="btn boton-buscar"
+                >
+
+                  <i class="fa-solid fa-magnifying-glass"></i>
+
+                  <span>
+                    Buscar
+                  </span>
+
+                </button>
+
+              </form>
+
+
+              <div class="ayuda-buscador">
+
+                <span>
+
+                  <i class="fa-regular fa-circle-info"></i>
+
+                  Escribe al menos 3 letras.
+
+                </span>
+
+                <span class="ayuda-enter">
+
+                  Presiona
+
+                  <kbd>
+                    Enter
+                  </kbd>
+
+                </span>
+
+              </div>
+
+
+              <!-- MENSAJES JUNTO AL BUSCADOR -->
+
+              <div
+                id="zona-mensajes"
+                class="zona-mensajes zona-mensajes-buscador"
+                aria-live="polite"
+              ></div>
+
+
+              <!-- LOADER JUNTO AL BUSCADOR -->
+
+              <div
+                id="loader"
+                class="loader-buscador d-none"
+                aria-live="polite"
+              >
+
+                <span class="loader-icono">
+
+                  <span
+                    class="spinner-border"
+                    role="status"
+                    aria-hidden="true"
+                  ></span>
+
+                </span>
+
+
+                <div>
+
+                  <strong>
+                    Buscando información...
+                  </strong>
+
+                  <p>
+                    Consultando los datos del país.
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <!-- INDICADORES -->
+
+              <div class="hero-indicadores">
+
+                <div>
+
+                  <strong id="contador-paises">
+                    +190
+                  </strong>
+
+                  <span>
+                    países
+                  </span>
+
+                </div>
+
+
+                <div class="separador-indicador"></div>
+
+
+                <div>
+
+                  <strong>
+                    24/7
+                  </strong>
+
+                  <span>
+                    consulta
+                  </span>
+
+                </div>
+
+
+                <div class="separador-indicador"></div>
+
+
+                <div>
+
+                  <strong>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                  </strong>
+
+                  <span>
+                    mapas
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- PANEL DERECHO -->
+
+          <div class="col-12 col-lg-5">
+
+            <div class="panel-mundo">
+
+              <div class="orbita orbita-uno"></div>
+
+              <div class="orbita orbita-dos"></div>
+
+
+              <div class="globo-principal">
+
+                <i class="fa-solid fa-earth-americas"></i>
+
+              </div>
+
+
+              <div class="tarjeta-flotante tarjeta-flotante-uno">
+
+                <span class="flotante-icono">
+
+                  <i class="fa-solid fa-location-dot"></i>
+
+                </span>
+
+                <div>
+
+                  <small>
+                    Ubicación
+                  </small>
+
+                  <strong>
+                    Mapas interactivos
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <div class="tarjeta-flotante tarjeta-flotante-dos">
+
+                <span class="flotante-icono amarillo">
+
+                  <i class="fa-solid fa-database"></i>
+
+                </span>
+
+                <div>
+
+                  <small>
+                    Información
+                  </small>
+
+                  <strong>
+                    Datos actualizados
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <div class="panel-mundo-pie">
+
+                <i class="fa-solid fa-compass"></i>
+
+                <div>
+
+                  <strong>
+                    Tu ventana al mundo
+                  </strong>
+
+                  <span>
+                    Explora cualquier país
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CARACTERÍSTICAS
+    ====================================================== -->
+
+    <section class="barra-caracteristicas">
+
+      <div class="container">
+
+        <div class="caracteristicas-grid">
+
+          <article>
+
+            <span class="caracteristica-icono">
+
+              <i class="fa-solid fa-earth-americas"></i>
+
+            </span>
+
+            <div>
+
+              <strong>
+                Cobertura mundial
+              </strong>
+
+              <p>
+                Explora países de todos los continentes.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article>
+
+            <span class="caracteristica-icono">
+
+              <i class="fa-solid fa-bolt"></i>
+
+            </span>
+
+            <div>
+
+              <strong>
+                Consulta inmediata
+              </strong>
+
+              <p>
+                Información obtenida dinámicamente.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article>
+
+            <span class="caracteristica-icono">
+
+              <i class="fa-solid fa-map-location-dot"></i>
+
+            </span>
+
+            <div>
+
+              <strong>
+                Ubicación interactiva
+              </strong>
+
+              <p>
+                Navega por mapas de cada país.
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PAÍSES DESTACADOS
+    ====================================================== -->
+
+    <section
+      id="explorar"
+      class="seccion-explorar"
+    >
+
+      <div class="container">
+
+        <div class="encabezado-seccion">
+
+          <div>
+
+            <p class="mini-etiqueta">
+              Explora el mundo
+            </p>
+
+            <h2>
+              Países para comenzar
+            </h2>
+
+            <p>
+              Selecciona uno de estos destinos o utiliza el
+              buscador para consultar cualquier país.
+            </p>
+
+          </div>
+
+
+          <button
+            type="button"
+            id="enfocar-buscador"
+            class="btn boton-secundario"
+          >
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            Buscar otro país
+
+          </button>
+
+        </div>
+
+
+        <div class="paises-destacados-grid">
+
+
+          <!-- ECUADOR -->
+
+          <button
+            type="button"
+            class="pais-destacado"
+            data-pais="Ecuador"
+          >
+
+            <div class="pais-destacado-superior">
+
+              <span class="emoji-bandera">
+                🇪🇨
+              </span>
+
+              <span class="codigo-destacado">
+                EC
+              </span>
+
+            </div>
+
+            <div>
+
+              <h3>
+                Ecuador
+              </h3>
+
+              <p>
+                Quito
+              </p>
+
+            </div>
+
+            <span class="region-destacada">
+
+              <i class="fa-solid fa-location-dot"></i>
+
+              América del Sur
+
+            </span>
+
+            <span class="flecha-destacada">
+
+              <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+          </button>
+
+
+
+          <!-- JAPÓN -->
+
+          <button
+            type="button"
+            class="pais-destacado"
+            data-pais="Japan"
+          >
+
+            <div class="pais-destacado-superior">
+
+              <span class="emoji-bandera">
+                🇯🇵
+              </span>
+
+              <span class="codigo-destacado">
+                JP
+              </span>
+
+            </div>
+
+            <div>
+
+              <h3>
+                Japón
+              </h3>
+
+              <p>
+                Tokio
+              </p>
+
+            </div>
+
+            <span class="region-destacada">
+
+              <i class="fa-solid fa-location-dot"></i>
+
+              Asia
+
+            </span>
+
+            <span class="flecha-destacada">
+
+              <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+          </button>
+
+
+
+          <!-- ESPAÑA -->
+
+          <button
+            type="button"
+            class="pais-destacado"
+            data-pais="Spain"
+          >
+
+            <div class="pais-destacado-superior">
+
+              <span class="emoji-bandera">
+                🇪🇸
+              </span>
+
+              <span class="codigo-destacado">
+                ES
+              </span>
+
+            </div>
+
+            <div>
+
+              <h3>
+                España
+              </h3>
+
+              <p>
+                Madrid
+              </p>
+
+            </div>
+
+            <span class="region-destacada">
+
+              <i class="fa-solid fa-location-dot"></i>
+
+              Europa
+
+            </span>
+
+            <span class="flecha-destacada">
+
+              <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+          </button>
+
+
+
+          <!-- BRASIL -->
+
+          <button
+            type="button"
+            class="pais-destacado"
+            data-pais="Brazil"
+          >
+
+            <div class="pais-destacado-superior">
+
+              <span class="emoji-bandera">
+                🇧🇷
+              </span>
+
+              <span class="codigo-destacado">
+                BR
+              </span>
+
+            </div>
+
+            <div>
+
+              <h3>
+                Brasil
+              </h3>
+
+              <p>
+                Brasilia
+              </p>
+
+            </div>
+
+            <span class="region-destacada">
+
+              <i class="fa-solid fa-location-dot"></i>
+
+              América del Sur
+
+            </span>
+
+            <span class="flecha-destacada">
+
+              <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+          </button>
+
+
+
+          <!-- CANADÁ -->
+
+          <button
+            type="button"
+            class="pais-destacado"
+            data-pais="Canada"
+          >
+
+            <div class="pais-destacado-superior">
+
+              <span class="emoji-bandera">
+                🇨🇦
+              </span>
+
+              <span class="codigo-destacado">
+                CA
+              </span>
+
+            </div>
+
+            <div>
+
+              <h3>
+                Canadá
+              </h3>
+
+              <p>
+                Ottawa
+              </p>
+
+            </div>
+
+            <span class="region-destacada">
+
+              <i class="fa-solid fa-location-dot"></i>
+
+              América del Norte
+
+            </span>
+
+            <span class="flecha-destacada">
+
+              <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+          </button>
+
+
+
+          <!-- ARGENTINA -->
+
+          <button
+            type="button"
+            class="pais-destacado"
+            data-pais="Argentina"
+          >
+
+            <div class="pais-destacado-superior">
+
+              <span class="emoji-bandera">
+                🇦🇷
+              </span>
+
+              <span class="codigo-destacado">
+                AR
+              </span>
+
+            </div>
+
+            <div>
+
+              <h3>
+                Argentina
+              </h3>
+
+              <p>
+                Buenos Aires
+              </p>
+
+            </div>
+
+            <span class="region-destacada">
+
+              <i class="fa-solid fa-location-dot"></i>
+
+              América del Sur
+
+            </span>
+
+            <span class="flecha-destacada">
+
+              <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RESULTADOS
+         OCULTA COMPLETAMENTE SI NO HAY RESULTADO
+    ====================================================== -->
+
+    <section
+      id="resultados-seccion"
+      class="seccion-resultados d-none"
+    >
+
+      <div class="container">
+
+        <div
+          id="encabezado-resultados"
+          class="encabezado-resultados d-none"
+        >
+
+          <div>
+
+            <p class="mini-etiqueta">
+              Resultado de la consulta
+            </p>
+
+            <h2>
+              Información del país
+            </h2>
+
+            <p id="resumen-resultados"></p>
+
+          </div>
+
+        </div>
+
+
+        <div
+          id="resultados"
+          class="contenedor-resultados"
+        ></div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ACERCA
+    ====================================================== -->
+
+    <section
+      id="acerca"
+      class="seccion-acerca"
+    >
+
+      <div class="container">
+
+        <div class="acerca-contenido">
+
+          <div class="acerca-icono">
+
+            <i class="fa-solid fa-compass"></i>
+
+          </div>
+
+
+          <div class="acerca-texto">
+
+            <p class="mini-etiqueta clara">
+              Sobre Atlas
+            </p>
+
+            <h2>
+              Descubre el planeta desde un solo lugar
+            </h2>
+
+            <p>
+
+              Atlas permite consultar información geográfica
+              y cultural de países del mundo de forma rápida,
+              visual e interactiva.
+
+            </p>
+
+          </div>
+
+
+          <div class="acerca-datos">
+
+            <div>
+
+              <i class="fa-solid fa-flag"></i>
+
+              <span>
+                Países
+              </span>
+
+            </div>
+
+
+            <div>
+
+              <i class="fa-solid fa-map"></i>
+
+              <span>
+                Mapas
+              </span>
+
+            </div>
+
+
+            <div>
+
+              <i class="fa-solid fa-globe"></i>
+
+              <span>
+                Regiones
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-superior">
+
+        <a
+          href="#inicio"
+          class="marca marca-footer"
+        >
+
+          <span class="marca-icono">
+
+            <i class="fa-solid fa-earth-americas"></i>
+
+          </span>
+
+          <span class="marca-texto">
+
+            <strong>
+              ATLAS
+            </strong>
+
+            <small>
+              Explorador de Países
+            </small>
+
+          </span>
+
+        </a>
+
+
+        <p>
+          Explora información geográfica de países de todo el mundo.
+        </p>
+
+
+        <nav class="footer-menu">
+
+          <a href="#inicio">
+            Inicio
+          </a>
+
+          <a href="#explorar">
+            Explorar
+          </a>
+
+          <a href="#acerca">
+            Acerca
+          </a>
+
+        </nav>
+
+      </div>
+
+
+      <div class="footer-inferior">
+
+        <p>
+          © 2026 Explorador de Países del Mundo
+        </p>
+
+        <p>
+          Información geográfica obtenida mediante servicios web.
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+
+  <button
+    type="button"
+    id="volver-arriba"
+    class="volver-arriba"
+    aria-label="Volver al inicio"
+  >
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+  </button>
+
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+    defer
+  ></script>
+
+  <script
+    src="js/app.js"
+    defer
+  ></script>
+
+</body>
+
+</html>
